@@ -37,6 +37,7 @@ use App\Http\Controllers\AccountTypeController;
 use App\Http\Controllers\ImportSalesController;
 use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OfflinePosController;
 use App\Http\Controllers\OpeningStockController;
 use App\Http\Controllers\CustomerGroupController;
 use App\Http\Controllers\InvoiceLayoutController;
@@ -237,6 +238,12 @@ Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone', 
     Route::get('/sells/pos/get-product-suggestion', [SellPosController::class, 'getProductSuggestion']);
     Route::get('/sells/pos/get-featured-products/{location_id}', [SellPosController::class, 'getFeaturedProducts']);
     Route::get('/reset-mapping', [SellController::class, 'resetMapping']);
+
+    Route::get('/pos/offline/ping', [OfflinePosController::class, 'ping']);
+    Route::get('/pos/offline/bootstrap', [OfflinePosController::class, 'bootstrap']);
+    Route::post('/pos/offline/sync-customer', [OfflinePosController::class, 'syncCustomer']);
+    Route::post('/pos/offline/sync-sale', [OfflinePosController::class, 'syncSale']);
+    Route::get('/pos/offline/logs', [OfflinePosController::class, 'logs']);
 
     Route::resource('pos', SellPosController::class);
 

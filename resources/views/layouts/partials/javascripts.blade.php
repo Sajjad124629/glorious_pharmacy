@@ -12,8 +12,10 @@
             $user = Auth::user();
         @endphp
         APP.USER_ID = "{{$user->id}}";
+        APP.BUSINESS_ID = "{{$user->business_id ?? session('user.business_id')}}";
     @else
         APP.USER_ID = '';
+        APP.BUSINESS_ID = '';
     @endauth
 </script>
 
@@ -99,6 +101,8 @@
 <script src="{{ asset('js/functions.js?v=' . $asset_v) }}"></script>
 <script src="{{ asset('js/common.js?v=' . $asset_v) }}"></script>
 <script src="{{ asset('js/app.js?v=' . $asset_v) }}"></script>
+<script src="{{ asset('js/offline-db.js?v=' . $asset_v) }}"></script>
+<script src="{{ asset('js/offline-sync.js?v=' . $asset_v) }}"></script>
 <script src="{{ asset('js/help-tour.js?v=' . $asset_v) }}"></script>
 <script src="{{ asset('js/documents_and_note.js?v=' . $asset_v) }}"></script>
 

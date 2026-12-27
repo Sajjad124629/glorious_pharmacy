@@ -345,6 +345,8 @@
         <div class="modal fade view_modal" tabindex="-1" role="dialog" 
         aria-labelledby="gridSystemModalLabel"></div>
 
+        @include('layouts.partials.offline_sync_modal')
+
         @if(!empty($__additional_views) && is_array($__additional_views))
             @foreach($__additional_views as $additional_view)
                 @includeIf($additional_view)

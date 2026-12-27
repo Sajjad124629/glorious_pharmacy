@@ -41,6 +41,20 @@ function getLocationTables(location_id) {
     var transaction_id = $('span#restaurant_module_span').data('transaction_id');
 
     if (location_id != '') {
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+            var renderOfflineTables = function() {
+                var offlineHtml = window.OfflinePOS.renderLocationTablesAndStaff(location_id);
+                if (offlineHtml) {
+                    $('span#restaurant_module_span').html(offlineHtml);
+                }
+            };
+            if (typeof window.OfflinePOS.whenReady === 'function') {
+                window.OfflinePOS.whenReady().then(renderOfflineTables);
+            } else {
+                renderOfflineTables();
+            }
+            return;
+        }
         $.ajax({
             method: 'GET',
             url: '/modules/data/get-pos-details',
@@ -53,32 +67,61 @@ function getLocationTables(location_id) {
                     $("select#res_waiter_id").val($("#repair_technician").val()).change();
                 }
             },
+            error: function() {
+                if (window.OfflinePOS) {
+                    var renderOfflineTables = function() {
+                        var offlineHtml = window.OfflinePOS.renderLocationTablesAndStaff(location_id);
+                        if (offlineHtml) {
+                            $('span#restaurant_module_span').html(offlineHtml);
+                        }
+                    };
+                    if (typeof window.OfflinePOS.whenReady === 'function') {
+                        window.OfflinePOS.whenReady().then(renderOfflineTables);
+                    } else {
+                        renderOfflineTables();
+                    }
+                }
+            },
         });
     }
 }
 
 function add_selected_modifiers(selected, index, quantity = 1) {
     if (selected.length > 0) {
+        var applyModifiers = function(result) {
+            if (result != '') {
+                $('table#pos_table tbody')
+                    .find('tr')
+                    .each(function() {
+                        if ($(this).data('row_index') == index) {
+                            $(this)
+                                .find('td:first .selected_modifiers')
+                                .html(result);
+                            return false;
+                        }
+                    });
+
+                //Update total price.
+                pos_total_row();
+            }
+        };
+
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+            applyModifiers(window.OfflinePOS.renderSelectedModifiersHtml(selected, index, quantity));
+            return;
+        }
+
         $.ajax({
             method: 'GET',
             url: $('button.add_modifier').data('url'),
             data: { selected: selected, index: index, quantity: quantity },
             dataType: 'html',
             success: function(result) {
-                if (result != '') {
-                    $('table#pos_table tbody')
-                        .find('tr')
-                        .each(function() {
-                            if ($(this).data('row_index') == index) {
-                                $(this)
-                                    .find('td:first .selected_modifiers')
-                                    .html(result);
-                                return false;
-                            }
-                        });
-
-                    //Update total price.
-                    pos_total_row();
+                applyModifiers(result);
+            },
+            error: function() {
+                if (window.OfflinePOS) {
+                    applyModifiers(window.OfflinePOS.renderSelectedModifiersHtml(selected, index, quantity));
                 }
             },
         });

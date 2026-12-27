@@ -68,6 +68,22 @@ $(document).ready(function () {
                     page: params.page,
                 };
             },
+            transport: function (params, success, failure) {
+                if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+                    success(window.OfflinePOS.searchCustomers(params.data ? params.data.q : ''));
+                    return null;
+                }
+                var $request = $.ajax(params);
+                $request.then(success);
+                $request.fail(function (jqXHR) {
+                    if (jqXHR && jqXHR.status === 0 && window.OfflinePOS) {
+                        success(window.OfflinePOS.searchCustomers(params.data ? params.data.q : ''));
+                    } else {
+                        failure.apply(this, arguments);
+                    }
+                });
+                return $request;
+            },
             processResults: function (data) {
                 return {
                     results: data,
@@ -154,17 +170,37 @@ $(document).ready(function () {
                     if ($('#price_group').length > 0) {
                         price_group = $('#price_group').val();
                     }
-                    $.getJSON(
-                        '/products/list',
-                        {
+                    if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+                        response(window.OfflinePOS.searchProducts({
+                            price_group: price_group,
+                            location_id: $('input#location_id').val(),
+                            term: request.term,
+                            not_for_selling: 0
+                        }));
+                        return;
+                    }
+                    $.ajax({
+                        url: '/products/list',
+                        dataType: 'json',
+                        data: {
                             price_group: price_group,
                             location_id: $('input#location_id').val(),
                             term: request.term,
                             not_for_selling: 0,
                             search_fields: search_fields,
                         },
-                        response
-                    );
+                        success: response,
+                        error: function () {
+                            if (window.OfflinePOS) {
+                                response(window.OfflinePOS.searchProducts({
+                                    price_group: price_group,
+                                    location_id: $('input#location_id').val(),
+                                    term: request.term,
+                                    not_for_selling: 0
+                                }));
+                            }
+                        }
+                    });
                 },
                 minLength: 2,
                 response: function (event, ui) {
@@ -529,6 +565,17 @@ $(document).ready(function () {
         var url = pos_form_obj.attr('action');
 
         disable_pos_form_actions();
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS && $('form#add_pos_sell_form').length > 0) {
+            window.OfflinePOS.saveOfflineSale(pos_form_obj[0], 'draft').then(function (result) {
+                enable_pos_form_actions();
+                reset_pos_form();
+                toastr.success(result.msg);
+            }).catch(function (err) {
+                enable_pos_form_actions();
+                toastr.error(err ? err.message : 'Offline draft failed');
+            });
+            return;
+        }
         $.ajax({
             method: 'POST',
             url: url,
@@ -541,6 +588,18 @@ $(document).ready(function () {
                     toastr.success(result.msg);
                 } else {
                     toastr.error(result.msg);
+                }
+            },
+            error: function (jqXHR) {
+                if (jqXHR && jqXHR.status === 0 && window.OfflinePOS && $('form#add_pos_sell_form').length > 0) {
+                    window.OfflinePOS.saveOfflineSale(pos_form_obj[0], 'draft').then(function (result) {
+                        enable_pos_form_actions();
+                        reset_pos_form();
+                        toastr.success(result.msg);
+                    });
+                } else {
+                    enable_pos_form_actions();
+                    toastr.error(LANG.something_went_wrong || 'Something went wrong');
                 }
             },
         });
@@ -564,6 +623,20 @@ $(document).ready(function () {
         var url = pos_form_obj.attr('action');
 
         disable_pos_form_actions();
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS && $('form#add_pos_sell_form').length > 0) {
+            window.OfflinePOS.saveOfflineSale(pos_form_obj[0], 'quotation').then(function (result) {
+                enable_pos_form_actions();
+                reset_pos_form();
+                toastr.success(result.msg);
+                if (result.receipt && result.receipt.is_enabled) {
+                    pos_print(result.receipt);
+                }
+            }).catch(function (err) {
+                enable_pos_form_actions();
+                toastr.error(err ? err.message : 'Offline quotation failed');
+            });
+            return;
+        }
         $.ajax({
             method: 'POST',
             url: url,
@@ -576,11 +649,26 @@ $(document).ready(function () {
                     toastr.success(result.msg);
 
                     //Check if enabled or not
-                    if (result.receipt.is_enabled) {
+                    if (result.receipt && result.receipt.is_enabled) {
                         pos_print(result.receipt);
                     }
                 } else {
                     toastr.error(result.msg);
+                }
+            },
+            error: function (jqXHR) {
+                if (jqXHR && jqXHR.status === 0 && window.OfflinePOS && $('form#add_pos_sell_form').length > 0) {
+                    window.OfflinePOS.saveOfflineSale(pos_form_obj[0], 'quotation').then(function (result) {
+                        enable_pos_form_actions();
+                        reset_pos_form();
+                        toastr.success(result.msg);
+                        if (result.receipt && result.receipt.is_enabled) {
+                            pos_print(result.receipt);
+                        }
+                    });
+                } else {
+                    enable_pos_form_actions();
+                    toastr.error(LANG.something_went_wrong || 'Something went wrong');
                 }
             },
         });
@@ -711,30 +799,40 @@ $(document).ready(function () {
     $('button#add-payment-row').click(function () {
         var row_index = $('#payment_row_index').val();
         var location_id = $('input#location_id').val();
+        var appendPaymentRowHtml = function (result) {
+            if (result) {
+                var appended = $('#payment_rows_div').append(result);
+
+                var total_payable = __read_number($('input#final_total_input'));
+                var total_paying = __read_number($('input#total_paying_input'));
+                var b_due = total_payable - total_paying;
+                $(appended).find('input.payment-amount').focus();
+                $(appended)
+                    .find('input.payment-amount')
+                    .last()
+                    .val(__currency_trans_from_en(b_due, false))
+                    .change()
+                    .select();
+                __select2($(appended).find('.select2'));
+                $(appended)
+                    .find('#method_' + row_index)
+                    .change();
+                $('#payment_row_index').val(parseInt(row_index) + 1);
+            }
+        };
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+            appendPaymentRowHtml(window.OfflinePOS.buildPaymentRowHtml(row_index, location_id));
+            return;
+        }
         $.ajax({
             method: 'POST',
             url: '/sells/pos/get_payment_row',
             data: { row_index: row_index, location_id: location_id },
             dataType: 'html',
-            success: function (result) {
-                if (result) {
-                    var appended = $('#payment_rows_div').append(result);
-
-                    var total_payable = __read_number($('input#final_total_input'));
-                    var total_paying = __read_number($('input#total_paying_input'));
-                    var b_due = total_payable - total_paying;
-                    $(appended).find('input.payment-amount').focus();
-                    $(appended)
-                        .find('input.payment-amount')
-                        .last()
-                        .val(__currency_trans_from_en(b_due, false))
-                        .change()
-                        .select();
-                    __select2($(appended).find('.select2'));
-                    $(appended)
-                        .find('#method_' + row_index)
-                        .change();
-                    $('#payment_row_index').val(parseInt(row_index) + 1);
+            success: appendPaymentRowHtml,
+            error: function () {
+                if (window.OfflinePOS) {
+                    appendPaymentRowHtml(window.OfflinePOS.buildPaymentRowHtml(row_index, location_id));
                 }
             },
         });
@@ -812,6 +910,35 @@ $(document).ready(function () {
             if (cnf) {
                 disable_pos_form_actions();
 
+                var handlePosSuccess = function (result) {
+                    if (result.success == 1) {
+                        if (result.whatsapp_link) {
+                            window.open(result.whatsapp_link);
+                        }
+                        $('#modal_payment').modal('hide');
+                        toastr.success(result.msg);
+
+                        reset_pos_form();
+
+                        //Check if enabled or not
+                        if (result.receipt && result.receipt.is_enabled) {
+                            pos_print(result.receipt);
+                        }
+                    } else {
+                        toastr.error(result.msg);
+                    }
+
+                    enable_pos_form_actions();
+                };
+
+                if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS && $(form).attr('id') === 'add_pos_sell_form') {
+                    window.OfflinePOS.saveOfflineSale(form, 'final').then(handlePosSuccess).catch(function (err) {
+                        toastr.error(err ? err.message : 'Failed to save offline sale');
+                        enable_pos_form_actions();
+                    });
+                    return false;
+                }
+
                 var data = $(form).serialize();
                 data = data + '&status=final';
                 var url = $(form).attr('action');
@@ -820,25 +947,17 @@ $(document).ready(function () {
                     url: url,
                     data: data,
                     dataType: 'json',
-                    success: function (result) {
-                        if (result.success == 1) {
-                            if (result.whatsapp_link) {
-                                window.open(result.whatsapp_link);
-                            }
-                            $('#modal_payment').modal('hide');
-                            toastr.success(result.msg);
-
-                            reset_pos_form();
-
-                            //Check if enabled or not
-                            if (result.receipt.is_enabled) {
-                                pos_print(result.receipt);
-                            }
+                    success: handlePosSuccess,
+                    error: function (jqXHR) {
+                        if (jqXHR && jqXHR.status === 0 && window.OfflinePOS && $(form).attr('id') === 'add_pos_sell_form') {
+                            window.OfflinePOS.saveOfflineSale(form, 'final').then(handlePosSuccess).catch(function (err) {
+                                toastr.error(err ? err.message : 'Failed to save offline sale');
+                                enable_pos_form_actions();
+                            });
                         } else {
-                            toastr.error(result.msg);
+                            enable_pos_form_actions();
+                            toastr.error(LANG.something_went_wrong || 'Something went wrong');
                         }
-
-                        enable_pos_form_actions();
                     },
                 });
             }
@@ -945,6 +1064,9 @@ $(document).ready(function () {
             rules: {
                 contact_id: {
                     remote: {
+                        depends: function () {
+                            return !(window.OfflineSync && window.OfflineSync.isOffline());
+                        },
                         url: '/contacts/check-contacts-id',
                         type: 'post',
                         data: {
@@ -968,6 +1090,11 @@ $(document).ready(function () {
                 },
             },
             submitHandler: function (form) {
+                if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+                    __disable_submit_button($(form).find('button[type="submit"]'));
+                    window.OfflinePOS.saveOfflineCustomer(form);
+                    return false;
+                }
                 $.ajax({
                     method: 'POST',
                     url: base_path + '/check-mobile',
@@ -1000,6 +1127,11 @@ $(document).ready(function () {
                             });
                         } else {
                             submitQuickContactForm(form);
+                        }
+                    },
+                    error: function (jqXHR) {
+                        if (jqXHR && jqXHR.status === 0 && window.OfflinePOS) {
+                            window.OfflinePOS.saveOfflineCustomer(form);
                         }
                     },
                 });
@@ -1408,6 +1540,9 @@ function set_payment_type_dropdown() {
 }
 
 function get_featured_products() {
+    if (window.OfflineSync && window.OfflineSync.isOffline()) {
+        return;
+    }
     var location_id = $('#location_id').val();
     if (location_id && $('#featured_products_box').length > 0) {
         $.ajax({
@@ -1454,6 +1589,29 @@ function get_product_suggestion_list(
         $('#suggestion_page_loader').fadeOut(700);
         return false;
     }
+    if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+        var runOfflineSuggestions = function () {
+            var offlineSuggestions = window.OfflinePOS.renderProductSuggestions({
+                category_id: category_id,
+                brand_id: brand_id,
+                location_id: location_id,
+                page: page,
+                is_enabled_stock: is_enabled_stock
+            });
+            if (page == 1) {
+                $('div#product_list_body').html(offlineSuggestions);
+            } else {
+                $('div#product_list_body').append(offlineSuggestions);
+            }
+            $('#suggestion_page_loader').fadeOut(700);
+        };
+        if (typeof window.OfflinePOS.whenReady === 'function') {
+            window.OfflinePOS.whenReady().then(runOfflineSuggestions);
+        } else {
+            runOfflineSuggestions();
+        }
+        return;
+    }
     $.ajax({
         method: 'GET',
         url: url,
@@ -1470,6 +1628,32 @@ function get_product_suggestion_list(
             $('div#product_list_body').append(result);
             $('#suggestion_page_loader').fadeOut(700);
         },
+        error: function () {
+            if (window.OfflinePOS) {
+                var renderFallback = function () {
+                    var offlineSuggestions = window.OfflinePOS.renderProductSuggestions({
+                        category_id: category_id,
+                        brand_id: brand_id,
+                        location_id: location_id,
+                        page: page,
+                        is_enabled_stock: is_enabled_stock
+                    });
+                    if (page == 1) {
+                        $('div#product_list_body').html(offlineSuggestions);
+                    } else {
+                        $('div#product_list_body').append(offlineSuggestions);
+                    }
+                    $('#suggestion_page_loader').fadeOut(700);
+                };
+                if (typeof window.OfflinePOS.whenReady === 'function') {
+                    window.OfflinePOS.whenReady().then(renderFallback);
+                } else {
+                    renderFallback();
+                }
+            } else {
+                $('#suggestion_page_loader').fadeOut(700);
+            }
+        },
     });
 }
 
@@ -1477,6 +1661,10 @@ function get_product_suggestion_list(
 function get_recent_transactions(status, element_obj) {
     if (element_obj.length == 0) {
         return false;
+    }
+    if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+        window.OfflinePOS.renderOfflineRecentTransactions(status, element_obj);
+        return;
     }
     var transaction_sub_type = $('#transaction_sub_type').val();
     $.ajax({
@@ -1487,6 +1675,11 @@ function get_recent_transactions(status, element_obj) {
         success: function (result) {
             element_obj.html(result);
             __currency_convert_recursively(element_obj);
+        },
+        error: function () {
+            if (window.OfflinePOS) {
+                window.OfflinePOS.renderOfflineRecentTransactions(status, element_obj);
+            }
         },
     });
 }
@@ -1595,6 +1788,61 @@ function pos_product_row(
             is_draft = true;
         }
 
+        var applyProductRowResult = function (result) {
+            if (result.success) {
+                // Business setting: new product at bottom of cart instead of top
+                var new_at_bottom = $('#cart_new_item_at_bottom').length > 0;
+                $('table#pos_table tbody')[new_at_bottom ? 'append' : 'prepend'](result.html_content);
+
+                $('input#product_row_count').val(parseInt(product_row) + 1);
+
+                var this_row = $('table#pos_table tbody').children('tr')[new_at_bottom ? 'last' : 'first']();
+
+                pos_each_row(this_row);
+
+                var line_total = __read_number(this_row.find('input.pos_line_total'));
+                this_row.find('span.pos_line_total_text').text(line_total);
+
+                pos_total_row();
+
+                if (__getUnitMultiplier(this_row) > 1) {
+                    this_row.find('select.sub_unit').trigger('change');
+                }
+
+                if (result.enable_sr_no == '1') {
+                    this_row.find('.row_edit_product_price_model').modal('show');
+                }
+
+                round_row_to_iraqi_dinnar(this_row);
+                __currency_convert_recursively(this_row);
+
+                $('input#search_product').focus().select();
+
+                if (result.html_modifier) {
+                    this_row.find('td:first').append(result.html_modifier);
+                }
+
+                $('.pos_product_div').animate({ scrollTop: new_at_bottom ? $('.pos_product_div').prop('scrollHeight') : 0 }, 500);
+            } else {
+                toastr.error(result.msg);
+                $('input#search_product').focus().select();
+            }
+        };
+
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+            applyProductRowResult(window.OfflinePOS.buildProductRow(variation_id, location_id, {
+                product_row: product_row,
+                customer_id: customer_id,
+                is_direct_sell: is_direct_sell,
+                price_group: price_group,
+                purchase_line_id: purchase_line_id,
+                quantity: quantity,
+                is_sales_order: is_sales_order,
+                is_draft: is_draft
+            }));
+            return;
+        }
+
         $.ajax({
             method: 'GET',
             url: '/sells/pos/get_product_row/' + variation_id + '/' + location_id,
@@ -1612,44 +1860,19 @@ function pos_product_row(
                 is_draft: is_draft,
             },
             dataType: 'json',
-            success: function (result) {
-                if (result.success) {
-                    // Business setting: new product at bottom of cart instead of top
-                    var new_at_bottom = $('#cart_new_item_at_bottom').length > 0;
-                    $('table#pos_table tbody')[new_at_bottom ? 'append' : 'prepend'](result.html_content);
-
-                    $('input#product_row_count').val(parseInt(product_row) + 1);
-
-                    var this_row = $('table#pos_table tbody').children('tr')[new_at_bottom ? 'last' : 'first']();
-
-                    pos_each_row(this_row);
-
-                    var line_total = __read_number(this_row.find('input.pos_line_total'));
-                    this_row.find('span.pos_line_total_text').text(line_total);
-
-                    pos_total_row();
-
-                    if (__getUnitMultiplier(this_row) > 1) {
-                        this_row.find('select.sub_unit').trigger('change');
-                    }
-
-                    if (result.enable_sr_no == '1') {
-                        this_row.find('.row_edit_product_price_model').modal('show');
-                    }
-
-                    round_row_to_iraqi_dinnar(this_row);
-                    __currency_convert_recursively(this_row);
-
-                    $('input#search_product').focus().select();
-
-                    if (result.html_modifier) {
-                        this_row.find('td:first').append(result.html_modifier);
-                    }
-
-                    $('.pos_product_div').animate({ scrollTop: new_at_bottom ? $('.pos_product_div').prop('scrollHeight') : 0 }, 500);
-                } else {
-                    toastr.error(result.msg);
-                    $('input#search_product').focus().select();
+            success: applyProductRowResult,
+            error: function () {
+                if (window.OfflinePOS) {
+                    applyProductRowResult(window.OfflinePOS.buildProductRow(variation_id, location_id, {
+                        product_row: product_row,
+                        customer_id: customer_id,
+                        is_direct_sell: is_direct_sell,
+                        price_group: price_group,
+                        purchase_line_id: purchase_line_id,
+                        quantity: quantity,
+                        is_sales_order: is_sales_order,
+                        is_draft: is_draft
+                    }));
                 }
             },
         });
@@ -2389,6 +2612,39 @@ $(document).on('change', '#types_of_service_id', function () {
     var location_id = $('#location_id').val();
 
     if (types_of_service_id) {
+        var applyTypesOfService = function (result) {
+            if (!result) return;
+            //reset form if price group is changed
+            var prev_price_group = $('#types_of_service_price_group').val();
+            if (result.price_group_id) {
+                $('#types_of_service_price_group').val(result.price_group_id);
+                $('#price_group_text').removeClass('hide');
+                $('#price_group_text span').text(result.price_group_name);
+            } else {
+                $('#types_of_service_price_group').val('');
+                $('#price_group_text').addClass('hide');
+                $('#price_group_text span').text('');
+            }
+            $('#types_of_service_id').val(types_of_service_id);
+            $('.types_of_service_modal').html(result.modal_html);
+
+            if (prev_price_group != result.price_group_id) {
+                if ($('form#edit_pos_sell_form').length > 0) {
+                    $('table#pos_table tbody').html('');
+                    pos_total_row();
+                } else {
+                    reset_pos_form();
+                }
+            } else {
+                pos_total_row();
+            }
+
+            $('.types_of_service_modal').modal('show');
+        };
+        if (window.OfflineSync && window.OfflineSync.isOffline() && window.OfflinePOS) {
+            applyTypesOfService(window.OfflinePOS.getTypesOfServiceDetails(types_of_service_id, location_id));
+            return;
+        }
         $.ajax({
             method: 'POST',
             url: '/sells/pos/get-types-of-service-details',
@@ -2397,33 +2653,11 @@ $(document).on('change', '#types_of_service_id', function () {
                 location_id: location_id,
             },
             dataType: 'json',
-            success: function (result) {
-                //reset form if price group is changed
-                var prev_price_group = $('#types_of_service_price_group').val();
-                if (result.price_group_id) {
-                    $('#types_of_service_price_group').val(result.price_group_id);
-                    $('#price_group_text').removeClass('hide');
-                    $('#price_group_text span').text(result.price_group_name);
-                } else {
-                    $('#types_of_service_price_group').val('');
-                    $('#price_group_text').addClass('hide');
-                    $('#price_group_text span').text('');
+            success: applyTypesOfService,
+            error: function () {
+                if (window.OfflinePOS) {
+                    applyTypesOfService(window.OfflinePOS.getTypesOfServiceDetails(types_of_service_id, location_id));
                 }
-                $('#types_of_service_id').val(types_of_service_id);
-                $('.types_of_service_modal').html(result.modal_html);
-
-                if (prev_price_group != result.price_group_id) {
-                    if ($('form#edit_pos_sell_form').length > 0) {
-                        $('table#pos_table tbody').html('');
-                        pos_total_row();
-                    } else {
-                        reset_pos_form();
-                    }
-                } else {
-                    pos_total_row();
-                }
-
-                $('.types_of_service_modal').modal('show');
             },
         });
     } else {
@@ -2861,6 +3095,11 @@ $(document).on('submit', 'form#add_expense_modal_form', function (e) {
 });
 
 function get_contact_due(id) {
+    if (!id || String(id).indexOf('offline:') === 0 || (window.OfflineSync && window.OfflineSync.isOffline())) {
+        $('.contact_due_text').find('span').text('');
+        $('.contact_due_text').addClass('hide');
+        return;
+    }
     $.ajax({
         method: 'get',
         url: /get-contact-due/ + id,

@@ -46,6 +46,10 @@
       </div>
     </div>
     <div class="col-md-6">
+      <a href="#" class="offline-cloud-indicator is-online" data-toggle="tooltip" data-placement="bottom" title="Online • All sales synced">
+        <i class="fas fa-cloud cloud-status-icon"></i>
+        <span class="offline-pending-badge hide">0</span>
+      </a>
       <a href="{{$go_back_url}}" title="{{ __('lang_v1.go_back') }}" class="btn btn-info   m-6 btn-xs m-5 pull-right">
         <strong><i class="fa fa-backward fa-lg"></i></strong>
       </a>

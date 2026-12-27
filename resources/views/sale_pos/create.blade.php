@@ -4,6 +4,11 @@
 
 @section('content')
     <section class="content no-print">
+        <div id="pos_offline_7day_warning" class="alert alert-warning alert-dismissible hide" style="margin-bottom: 10px;">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong class="offline-7day-msg">Warning: Offline mode has been active for 7+ days. Please connect to the internet soon to sync your sales!</strong>
+        </div>
         <input type="hidden" id="amount_rounding_method" value="{{ $pos_settings['amount_rounding_method'] ?? '' }}">
         @if(!empty($pos_settings['cart_new_item_at_bottom']))<input type="hidden" id="cart_new_item_at_bottom" value="1">@endif
         @if (!empty($pos_settings['allow_overselling']))
@@ -105,6 +110,7 @@
     @endif
 @stop
 @section('javascript')
+    <script src="{{ asset('js/offline-pos.js?v=' . $asset_v) }}"></script>
     <script src="{{ asset('js/pos.js?v=' . $asset_v) }}"></script>
     <script src="{{ asset('js/printer.js?v=' . $asset_v) }}"></script>
     <script src="{{ asset('js/product.js?v=' . $asset_v) }}"></script>

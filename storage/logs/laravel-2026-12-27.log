@@ -2214,3 +2214,73 @@
 #62 /home/gloriou7/gloriouspms.com/public/index.php(52): Illuminate\\Foundation\\Http\\Kernel->handle()
 #63 {main}
 "} 
+[2026-12-27 23:58:32] local.ERROR: Uncaught PDOException: SQLSTATE[HY000] [2002] Connection refused in /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php:70
+Stack trace:
+#0 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(70): PDO->__construct()
+#1 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(100): Illuminate\Database\Connectors\Connector->createPdoConnection()
+#2 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(49): Illuminate\Database\Connectors\Connector->tryAgainIfCausedByLostConnection()
+#3 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\Database\Connectors\Connector->createConnection()
+#4 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/ConnectionFactory.php(184): Illuminate\Database\Connectors\MySqlConnector->connect()
+#5 [internal function]: Illuminate\Database\Connectors\ConnectionFactory->{closure:Illuminate\Database\Connectors\ConnectionFactory::createPdoResolverWithHosts():179}()
+#6 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(1181): call_user_func()
+#7 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(486): Illuminate\Database\Connection->getPdo()
+#8 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(414): Illuminate\Database\Connection->getPdoForSelect()
+#9 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(753): Illuminate\Database\Connection->{closure:Illuminate\Database\Connection::select():405}()
+#10 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(899): Illuminate\Database\Connection->runQueryCallback()
+#11 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(878): Illuminate\Database\Connection->tryAgainIfCausedByLostConnection()
+#12 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(722): Illuminate\Database\Connection->handleQueryException()
+#13 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(405): Illuminate\Database\Connection->run()
+#14 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(392): Illuminate\Database\Connection->select()
+#15 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Schema/MySqlBuilder.php(43): Illuminate\Database\Connection->selectFromWriteConnection()
+#16 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(338): Illuminate\Database\Schema\MySqlBuilder->hasTable()
+#17 Command line code(6): Illuminate\Support\Facades\Facade::__callStatic()
+#18 {main}
+
+Next Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] Connection refused (SQL: select * from information_schema.tables where table_schema = glorious_pharmacy and table_name = offline_sync_logs and table_type = 'BASE TABLE') in /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php:760
+Stack trace:
+#0 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(899): Illuminate\Database\Connection->runQueryCallback()
+#1 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(878): Illuminate\Database\Connection->tryAgainIfCausedByLostConnection()
+#2 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(722): Illuminate\Database\Connection->handleQueryException()
+#3 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(405): Illuminate\Database\Connection->run()
+#4 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(392): Illuminate\Database\Connection->select()
+#5 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Schema/MySqlBuilder.php(43): Illuminate\Database\Connection->selectFromWriteConnection()
+#6 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(338): Illuminate\Database\Schema\MySqlBuilder->hasTable()
+#7 Command line code(6): Illuminate\Support\Facades\Facade::__callStatic()
+#8 {main}
+  thrown {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Uncaught PDOException: SQLSTATE[HY000] [2002] Connection refused in /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php:70
+Stack trace:
+#0 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(70): PDO->__construct()
+#1 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(100): Illuminate\\Database\\Connectors\\Connector->createPdoConnection()
+#2 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(49): Illuminate\\Database\\Connectors\\Connector->tryAgainIfCausedByLostConnection()
+#3 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\\Database\\Connectors\\Connector->createConnection()
+#4 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connectors/ConnectionFactory.php(184): Illuminate\\Database\\Connectors\\MySqlConnector->connect()
+#5 [internal function]: Illuminate\\Database\\Connectors\\ConnectionFactory->{closure:Illuminate\\Database\\Connectors\\ConnectionFactory::createPdoResolverWithHosts():179}()
+#6 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(1181): call_user_func()
+#7 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(486): Illuminate\\Database\\Connection->getPdo()
+#8 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(414): Illuminate\\Database\\Connection->getPdoForSelect()
+#9 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(753): Illuminate\\Database\\Connection->{closure:Illuminate\\Database\\Connection::select():405}()
+#10 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(899): Illuminate\\Database\\Connection->runQueryCallback()
+#11 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(878): Illuminate\\Database\\Connection->tryAgainIfCausedByLostConnection()
+#12 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(722): Illuminate\\Database\\Connection->handleQueryException()
+#13 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(405): Illuminate\\Database\\Connection->run()
+#14 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(392): Illuminate\\Database\\Connection->select()
+#15 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Schema/MySqlBuilder.php(43): Illuminate\\Database\\Connection->selectFromWriteConnection()
+#16 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(338): Illuminate\\Database\\Schema\\MySqlBuilder->hasTable()
+#17 Command line code(6): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#18 {main}
+
+Next Illuminate\\Database\\QueryException: SQLSTATE[HY000] [2002] Connection refused (SQL: select * from information_schema.tables where table_schema = glorious_pharmacy and table_name = offline_sync_logs and table_type = 'BASE TABLE') in /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php:760
+Stack trace:
+#0 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(899): Illuminate\\Database\\Connection->runQueryCallback()
+#1 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(878): Illuminate\\Database\\Connection->tryAgainIfCausedByLostConnection()
+#2 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(722): Illuminate\\Database\\Connection->handleQueryException()
+#3 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(405): Illuminate\\Database\\Connection->run()
+#4 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php(392): Illuminate\\Database\\Connection->select()
+#5 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Schema/MySqlBuilder.php(43): Illuminate\\Database\\Connection->selectFromWriteConnection()
+#6 /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(338): Illuminate\\Database\\Schema\\MySqlBuilder->hasTable()
+#7 Command line code(6): Illuminate\\Support\\Facades\\Facade::__callStatic()
+#8 {main}
+  thrown at /mnt/codeMaterial/gloriousIt/project/pharmacy/vendor/laravel/framework/src/Illuminate/Database/Connection.php:760)
+[stacktrace]
+#0 {main}
+"} 

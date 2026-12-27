@@ -159,6 +159,13 @@
 
             <ul class="nav navbar-nav">
                 @include('layouts.partials.header-notifications')
+                <!-- Offline Sync Cloud Status -->
+                <li>
+                    <a href="#" class="offline-cloud-indicator is-online" data-toggle="tooltip" data-placement="bottom" title="Online • All sales synced">
+                        <i class="fas fa-cloud cloud-status-icon"></i>
+                        <span class="offline-pending-badge hide">0</span>
+                    </a>
+                </li>
                 <!-- User Account Menu -->
                 <li class="dropdown user user-menu">
                     <!-- Menu Toggle Button -->
