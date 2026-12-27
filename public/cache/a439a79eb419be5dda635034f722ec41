@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="2IrvkjSBdpgPOFQM3NL34Hsa0yW4pVN4aLLqj1fr">
+
+    <title>Pharmacy Software</title>
+
+    <!-- Fonts -->
+    <!-- <link href="//fonts.googleapis.com/css?family=Raleway:100,300,600" rel="stylesheet" type="text/css"> -->
+
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="//www.pharmacy.gloriousit.xyz/css/vendor.css">
+
+    <!-- Owl Stylesheets -->
+    <link rel="stylesheet" href="//www.pharmacy.gloriousit.xyz/css/owlcarousel/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="//www.pharmacy.gloriousit.xyz/css/owlcarousel/assets/owl.theme.default.min.css">
+
+    
+    <link rel="stylesheet" href="//www.pharmacy.gloriousit.xyz/css/aos.css">
+
+    <!-- Styles -->
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #ffffff;
+            color: #020202;
+            background-size: contain;
+            background-position-y: bottom;
+            background-repeat: no-repeat;
+        }
+
+        .navbar-default {
+            background-color: transparent;
+            border: none;
+        }
+
+        .navbar-static-top {
+            margin-bottom: 19px;
+        }
+
+        .navbar-default .navbar-nav>li>a {
+            color: #2d2d2d;
+            font-weight: 600;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .navbar-default .navbar-nav>li>a:hover {
+            color: #2ecc71;
+        }
+
+        .navbar-default .navbar-brand {
+            color: #179d50;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 1.5em;
+        }
+
+
+
+        /* footer */
+
+
+        .bg-footer {
+            background-color: #e9e9e9;
+            padding: 50px 0 10px;
+        }
+
+        .footer-heading {
+            letter-spacing: 1px;
+        }
+
+        .footer-link a {
+            color: #222222;
+            line-height: 40px;
+            font-size: 14px;
+            transition: all 0.5s;
+        }
+
+        .footer-link a:hover {
+            color: #1bbc9b;
+        }
+
+        .contact-info {
+            color: #3b3b3b;
+            font-size: 14px;
+            margin-bottom: 16px
+        }
+
+        .footer-social-icon {
+            font-size: 15px;
+            height: 34px;
+            width: 34px;
+            line-height: 34px;
+            border-radius: 3px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .facebook {
+            background-color: #4e71a8;
+            color: #ffffff;
+        }
+
+        .twitter {
+            background-color: #55acee;
+            color: #ffffff;
+        }
+
+        .linkedin {
+            background-color: #0074bc;
+            color: #ffffff;
+        }
+
+        .youtube {
+            background-color: #c00000;
+            color: #ffffff;
+        }
+
+        .skype {
+            background-color: #00d7f4;
+            color: #ffffff;
+        }
+
+        .footer-alt {
+            color: #353535;
+        }
+
+        .footer-heading {
+            position: relative;
+            padding-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer-heading:after {
+            content: '';
+            width: 35px;
+            border-bottom: 1px solid #FFF;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            display: block;
+            border-bottom: 2px solid #1bbc9b;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Static navbar -->
+
+<style>
+  .navbar-brand {
+      float: left;
+      height: 54px;
+      padding: 0px 0px;
+      font-size: 18px;
+      margin-top: -40px;
+  }
+</style>
+<nav class="navbar navbar-default navbar-fixed-top"
+    style="background: #fff; box-shadow: 1px 2px 70px 1px rgba(25, 25, 25, 0.10);">
+    <div class="container">
+
+        <div class="container text-right pt-2 header_number_padding" style="padding-top: 10px">
+            <a style="font-size: 16px; color:#17a2b8; margin-top:5px;" class="theme-color font-header"
+                href="tel: +88017 5956 8080">
+                <img src="//www.pharmacy.gloriousit.xyz/images/landing_page/whatsapp.png" alt="" width="25"> <img
+                    src="//www.pharmacy.gloriousit.xyz/images/landing_page/imo.png" alt="" width="25"> 01759568080
+            </a>
+            &nbsp;&nbsp;
+            <a style="font-size: 16px; color:#17a2b8; margin-top:5px;" class="theme-color font-header hidden-mobile"
+                href="tel: +88017 2472 1000">01724721000</a>
+            &nbsp;&nbsp;
+
+        </div>
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar"
+                aria-expanded="false" aria-controls="navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/"><img src="//www.pharmacy.gloriousit.xyz/uploads/logo.png" alt=""
+                    height="100"></a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+            <ul class="nav navbar-nav">
+                                                                    
+                <li><a href="#" style="color: #05794e">হোম</a></li>
+                <li><a href="#pricing">প্যাকেজ সমূহ</a></li>
+                <li><a href="//www.gloriousit.com/order">সফটওয়্যার অর্ডার</a></li>
+                <li><a href="//www.gloriousit.com/software-list/">রেডি সফটওয়্যার</a></li>
+                <li><a href="//www.gloriousit.com/contact-us/">যোগাযোগ</a></li>
+                <li><a href="//www.gloriousit.com/faq/">জিজ্ঞাসা</a></li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                                                            <li><a href="//www.pharmacy.gloriousit.xyz/login">Login</a></li>
+                                                    <li><a href="//www.pharmacy.gloriousit.xyz/business/register">Register</a></li>
+                                                                        </ul>
+        </div><!-- nav-collapse -->
+    </div>
+</nav>
+    <div class="container">
+        <div class="content">
+            
+
+    <style>
+        .hero_text h1 {
+            color: #394b59;
+            font-weight: 600
+        }
+
+        .hero_text p {
+            color: #7a7a7a;
+            font-weight: 400
+        }
+
+        .achivements_wrapper {
+
+            background-color: #fdfdfd;
+            padding: 8px 12px;
+            border-radius: 8px;
+            box-shadow: 2px 10px 18px 7px rgba(25, 25, 25, 0.12);
+            -webkit-box-shadow: 2px 10px 18px 7px rgba(25, 25, 25, 0.12);
+            -moz-box-shadow: 2px 10px 18px 7px rgba(25, 25, 25, 0.12);
+            transition: 300ms;
+        }
+
+        .achivements_wrapper:hover {
+            transform: scale(1.03);
+            -webkit-transform: scale(1.03);
+            -moz-transform: scale(1.03);
+            -ms-transform: scale(1.03);
+            -o-transform: scale(1.03);
+        }
+
+        .achivement_image {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .achivement_image img {
+            width: 30%
+        }
+
+        .achivement_text {
+            text-align: center
+        }
+
+        .achivement_text h1 {
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        .achivement_text p {
+            font-size: 12px;
+            font-weight: 500;
+            color: #a8a8a8
+        }
+
+        .slider_img img {
+            width: 85% !important;
+            padding-top: 30px;
+        }
+
+        .feature_wrapper {
+            margin-bottom: 100px;
+        }
+
+        .showcase-text h2 {
+            font-size: 28px;
+            color: #394b59;
+            font-weight: 600
+        }
+
+        .showcase-text p {
+            font-size: 18px;
+            color: #484848;
+            font-weight: 400
+        }
+
+
+        @import url('//fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+        .pricing_box {
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5rem;
+            height: 100%;
+            margin-bottom: 2rem;
+            font-family: 'Poppins', sans-serif;
+            transition: .3s;
+            box-shadow: 2px 10px 18px 7px rgba(25, 25, 25, 0.12);
+            -webkit-box-shadow: 2px 10px 18px 7px rgba(25, 25, 25, 0.12);
+            -moz-box-shadow: 2px 10px 18px 7px rgba(25, 25, 25, 0.12);
+        }
+
+        .pricing_box:hover {
+            transform: scale(1.03);
+            -webkit-transform: scale(1.03);
+            -moz-transform: scale(1.03);
+            -ms-transform: scale(1.03);
+            -o-transform: scale(1.03);
+            background: #baf3ff
+        }
+
+        .pricing_box_header h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #fff;
+            background-color: #3D2BFB;
+            padding: 20px 0px;
+            margin: 0;
+        }
+
+        .pricing_box_header h4 {
+            background-color: #00ef31;
+            color: black;
+            padding: 10px 0px;
+        }
+
+
+
+        .feature_list {
+            display: flex;
+            flex-direction: column;
+            row-gap: 1.5rem;
+
+
+        }
+
+        .feature_list .list_item {
+            list-style: none;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+
+        }
+
+        .pricing_box_price {
+            color: #fdfdfd;
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 0 auto;
+            font-family: 'Poppins', sans-serif;
+            width: 140px;
+            height: 140px;
+            background-color: #ff6633;
+            padding: 0px 10px;
+            padding-top: 50px;
+            border-radius: 50%;
+        }
+
+        .pricing_box_price span {
+            font-weight: 700;
+            color: #fff
+        }
+
+        .pricing_box_price small {
+
+            color: #fff
+        }
+
+        .pricing_box_footer {
+            text-align: center;
+            padding: 4rem;
+        }
+
+        .pricing_btn {
+            background: #22a383;
+            color: #fff;
+            transition: .3s;
+            padding: 1.4rem 3rem;
+            border-radius: 3rem;
+        }
+
+        .pricing_btn:hover {
+            background: #156853;
+            color: #fff;
+        }
+    </style>
+
+    <section id="hero_section" style="margin:100px 0px">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="owl-carousel owl-theme">
+                  
+                    <div class="item">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="hero_text" style="padding-top:100px ">
+                                    <h2>আপনি কি ফার্মেসির হিসাব ও বিক্রি নিয়ে চিন্তিত ?</h2>
+                                    <p>আপনার ফার্মেসীর হাজার রকম মেডিসিনের স্টক অথবা হিসাব সহজ, স্বচ্ছ ও ঝামেলা বিহীন রাখতে ব্যবহার করুন আমাদের Pharmacy Software.</p>
+                                    <a style="width: 200px;height: 46px;font-size: 24px;text-align: center;"
+                                        href="//www.pharmacy.gloriousit.xyz/business/register" class="btn btn-primary">ফ্রি ট্রায়াল
+                                        নিন</a>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6 slider_img" style="display: flex; justify-content:end">
+                                <img src="//www.pharmacy.gloriousit.xyz/images/landing_page/banner_3.jpg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="margin:50px 0px" id="achivement">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="achivements_wrapper">
+                    <div class="achivement_image">
+                        <img src="//www.pharmacy.gloriousit.xyz/images/landing_page/rating_1.png">
+                    </div>
+                    <div class="achivement_text">
+                        <h1>অনলাইন এবং অফলাইন</h1>
+                        <p>যেকোন ভাবে ব্যবহার করতে পারবেন</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="achivements_wrapper">
+                    <div class="achivement_image">
+                        <img src="//www.pharmacy.gloriousit.xyz/images/landing_page/rating_3.png">
+                    </div>
+                    <div class="achivement_text">
+                        <h1>বাংলা ও ইংরেজি ভাষা</h1>
+                        <p>উভয় ভাষায় ব্যবহার করা যায়</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="achivements_wrapper">
+                    <div class="achivement_image">
+                        <img src="//www.pharmacy.gloriousit.xyz/images/landing_page/rating_2.png">
+                    </div>
+                    <div class="achivement_text">
+                        <h1>ই-কমার্স ও অনলাইন অর্ডার</h1>
+                        <p>ওয়েবসাইট থেকে অর্ডার করা যাবে </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="achivements_wrapper">
+                    <div class="achivement_image">
+                        <img src="//www.pharmacy.gloriousit.xyz/images/landing_page/rating_4.png">
+                    </div>
+                    <div class="achivement_text">
+                        <h1>মোবাইল এবং ওয়েব এপ্লিকেশন</h1>
+                        <p>রিমোটলি ব্যবহার করা যায়</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="pricing_section" style="margin:100px 0px;" id="pricing">
+        <div class="row">
+            <div class="col-md-12 section_header text-center">
+                <h1>প্যাকেজ সমূহ ও নির্ধারিত মূল্য</h1>
+                <h4>আপনার ব্যবসার জন্য উপযুক্ত প্যাকেজ টি সাবস্ক্রাইব করে গ্লোরিয়াস আইটি এর সাথে থাকুন</h4>
+            </div>
+        </div>
+
+        <div class="row">
+            
+                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                                                    <div class="pricing_box_header">
+                                        <h2>ফ্রি ১৪ দিন ট্রায়াল</h2>
+                                    </div>
+                                
+                                
+                                
+                                
+                                
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                Free for 14 Days                                                                    </h1>
+
+                                <!-- For 1 id code start -->
+                                                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কোম্পানি -১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            প্রোডাক্ট এন্ট্রি -৫০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ইনভয়েস ৫০০ (মাসিক)
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টাফ / ইউজার - ১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার - ১০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            সাপ্লাইয়ার - ১০০
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            রিপোর্টস ৬০+
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অ্যাকাউন্টস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ক্রয় বিক্রয় হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টক ম্যানেজমেন্ট
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            খরচ হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            এসএমএস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ডাটাবেস ব্যাকআপ
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fas fa-times cross text-danger"></i>
+                                        <span>
+                                            অনলাইন ট্রেনিং
+                                        </span>
+                                    </div>
+                                    <div class="list_item" style="margin-bottom: 57px">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার সাপোর্ট ২৪/৭
+                                        </span>
+                                    </div>
+                                
+                                <!-- For 2 id code start -->
+                                
+                                <!-- For 3 id code start -->
+                                
+                                <!-- For 4 id code start -->
+                                
+                                <!-- For 5 id code start -->
+                                
+                                <!-- For 6 id code start -->
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/1/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                
+                                                                    <div class="pricing_box_header">
+                                        <h2>স্টার্টআপ</h2>
+                                        <h4 class="text-center">সেটআপ ফী ৳ ৪৯৯০</h4>
+                                    </div>
+                                
+                                
+                                
+                                
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                                                            <span>
+                                                ৳349
+                                            </span>
+
+                                            <small>
+                                                / Monthly
+                                            </small>
+                                                                                                            </h1>
+
+                                <!-- For 1 id code start -->
+                                
+                                <!-- For 2 id code start -->
+                                                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কোম্পানি -১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            প্রোডাক্ট এন্ট্রি -৫০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ইনভয়েস ৫০০ (মাসিক)
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টাফ / ইউজার - ১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার - ১০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            সাপ্লাইয়ার - ১০০
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            রিপোর্টস ৬০+
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অ্যাকাউন্টস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ক্রয় বিক্রয় হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টক ম্যানেজমেন্ট
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            খরচ হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            এসএমএস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ডাটাবেস ব্যাকআপ
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অনলাইন ট্রেনিং
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার সাপোর্ট ২৪/৭
+                                        </span>
+                                    </div>
+                                
+                                <!-- For 3 id code start -->
+                                
+                                <!-- For 4 id code start -->
+                                
+                                <!-- For 5 id code start -->
+                                
+                                <!-- For 6 id code start -->
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/2/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                
+                                
+                                                                    <div class="pricing_box_header">
+                                        <h2>বিজনেস</h2>
+                                        <h4 class="text-center">সেটআপ ফী ৳ ৪৯৯৯</h4>
+                                    </div>
+                                
+                                
+                                
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                                                            <span>
+                                                ৳499
+                                            </span>
+
+                                            <small>
+                                                / Monthly
+                                            </small>
+                                                                                                            </h1>
+
+                                <!-- For 1 id code start -->
+                                
+                                <!-- For 2 id code start -->
+                                
+                                <!-- For 3 id code start -->
+                                                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কোম্পানি -১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            প্রোডাক্ট এন্ট্রি -১০০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ইনভয়েস ১০০০ (মাসিক)
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টাফ / ইউজার - ১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার - ৫০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            সাপ্লাইয়ার - ৫০০
+                                        </span>
+                                    </div>
+
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            রিপোর্টস ৬০+
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অ্যাকাউন্টস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ক্রয় বিক্রয় হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টক ম্যানেজমেন্ট
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            খরচ হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            এসএমএস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ডাটাবেস ব্যাকআপ
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অনলাইন ট্রেনিং
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার সাপোর্ট ২৪/৭
+                                        </span>
+                                    </div>
+                                
+                                <!-- For 4 id code start -->
+                                
+                                <!-- For 5 id code start -->
+                                
+                                <!-- For 6 id code start -->
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/3/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                                    <div class="clearfix"></div>
+                                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="800">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                
+                                
+                                
+                                                                    <div class="pricing_box_header">
+                                        <h2>কর্পোরেট</h2>
+                                        <h4 class="text-center">সেটআপ ফী ৳ ৪৯৯৯</h4>
+                                    </div>
+                                
+                                
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                                                            <span>
+                                                ৳799
+                                            </span>
+
+                                            <small>
+                                                / Monthly
+                                            </small>
+                                                                                                            </h1>
+
+                                <!-- For 1 id code start -->
+                                
+                                <!-- For 2 id code start -->
+                                
+                                <!-- For 3 id code start -->
+                                
+                                <!-- For 4 id code start -->
+                                                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কোম্পানি -১
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            প্রোডাক্ট এন্ট্রি -২০০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ইনভয়েস ২০০০ (মাসিক)
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টাফ / ইউজার - ২
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার - ১০০০
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            সাপ্লাইয়ার - ১০০
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            রিপোর্টস ৬০+
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অ্যাকাউন্টস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ক্রয় বিক্রয় হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টক ম্যানেজমেন্ট
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            খরচ হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            এসএমএস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ডাটাবেস ব্যাকআপ
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অনলাইন ট্রেনিং
+                                        </span>
+                                    </div>
+                                    <div class="list_item" style="margin-bottom: 173px">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার সাপোর্ট ২৪/৭
+                                        </span>
+                                    </div>
+                                
+                                <!-- For 5 id code start -->
+                                
+                                <!-- For 6 id code start -->
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/4/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                
+                                
+                                
+                                
+                                                                    <div class="pricing_box_header">
+                                        <h2>স্ট্যান্ডার্ড</h2>
+                                        <h4 class="text-center">সেটআপ ফী ৳ ১৪৯৯০</h4>
+                                    </div>
+                                
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                                                            <span>
+                                                ৳1000
+                                            </span>
+
+                                            <small>
+                                                / Monthly
+                                            </small>
+                                                                                                            </h1>
+
+                                <!-- For 1 id code start -->
+                                
+                                <!-- For 2 id code start -->
+                                
+                                <!-- For 3 id code start -->
+                                
+                                <!-- For 4 id code start -->
+                                
+                                <!-- For 5 id code start -->
+                                                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কোম্পানি -২
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড প্রোডাক্ট এন্ট্রি
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড ইনভয়েস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টাফ / ইউজার - ৩
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড কাস্টমার
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড সাপ্লাইয়ার
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ওয়ারেন্টি/ গ্যারেন্টি সিস্টেম
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            রিপোর্টস ৬০+
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অ্যাকাউন্টস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ক্রয় বিক্রয় হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টক ম্যানেজমেন্ট
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            খরচ হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            এসএমএস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ডাটাবেস ব্যাকআপ
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অনলাইন ট্রেনিং
+                                        </span>
+                                    </div>
+                                    <div class="list_item" style="margin-bottom: 138px">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার সাপোর্ট ২৪/৭
+                                        </span>
+                                    </div>
+                                
+                                <!-- For 6 id code start -->
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/5/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="1200">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                
+                                
+                                
+                                
+                                
+                                                                    <div class="pricing_box_header">
+                                        <h2 style="font-size: 25px">কাস্টমাইজড সফটওয়্যার</h2>
+                                        <h4 class="text-center">আলোচনা সাপেক্ষে </h4>
+                                    </div>
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                                                            <span style="font-size: 20px">আলোচনা সাপেক্ষে </span>
+                                                                                                            </h1>
+
+                                <!-- For 1 id code start -->
+                                
+                                <!-- For 2 id code start -->
+                                
+                                <!-- For 3 id code start -->
+                                
+                                <!-- For 4 id code start -->
+                                
+                                <!-- For 5 id code start -->
+                                
+                                <!-- For 6 id code start -->
+                                                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড কোম্পানি
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড প্রোডাক্ট এন্ট্রি
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড ইনভয়েস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড স্টাফ / ইউজার
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড কাস্টমার
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            আনলিমিটেড সাপ্লাইয়ার
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টম ডোমেইন
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ই-কমার্স ওয়েবসাইট
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            মোবাইল অ্যাপ
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অনলাইন অর্ডার
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ওয়ারেন্টি / গ্যারেন্টি সিস্টেম
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            রিপোর্টস
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অ্যাকাউন্টস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ক্রয় বিক্রয় হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            স্টক ম্যানেজমেন্ট
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            খরচ হিসাব
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            এসএমএস
+                                        </span>
+                                    </div>
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            ডাটাবেস ব্যাকআপ
+                                        </span>
+                                    </div>
+
+
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            অনলাইন ট্রেনিং
+                                        </span>
+                                    </div>
+                                    <div class="list_item">
+                                        <i class="fa fa-check text-success"></i>
+                                        <span>
+                                            কাস্টমার সাপোর্ট ২৪/৭
+                                        </span>
+                                    </div>
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/6/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                                    <div class="clearfix"></div>
+                                            
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="1400">
+                    <div class="pricing_box">
+                        <div class="pricing_box_body">
+                            <div class="feature_list">
+
+                                
+                                
+                                
+                                
+                                
+                                
+                                <h1 class="pricing_box_price">
+                                                                                                                                                            <span>
+                                                ৳1000
+                                            </span>
+
+                                            <small>
+                                                / Monthly
+                                            </small>
+                                                                                                            </h1>
+
+                                <!-- For 1 id code start -->
+                                
+                                <!-- For 2 id code start -->
+                                
+                                <!-- For 3 id code start -->
+                                
+                                <!-- For 4 id code start -->
+                                
+                                <!-- For 5 id code start -->
+                                
+                                <!-- For 6 id code start -->
+                                
+                            </div>
+
+
+
+
+                        </div>
+
+                        <div class="pricing_box_footer">
+
+                                                                                                <a href="//www.pharmacy.gloriousit.xyz/subscription/7/pay"
+                                        class="pricing_btn">
+
+                                        Order Now
+                                    </a>
+                                                            
+
+                        </div>
+
+                    </div>
+                    <!-- /.box -->
+                </div>
+                            
+        </div>
+
+    </section>
+        </div>
+    </div>
+    <script type="text/javascript">
+    base_path = "//www.pharmacy.gloriousit.xyz";
+    //used for push notification
+    APP = {};
+    APP.PUSHER_APP_KEY = '';
+    APP.PUSHER_APP_CLUSTER = '';
+    APP.INVOICE_SCHEME_SEPARATOR = '';
+    //variable from app service provider
+    APP.PUSHER_ENABLED = '';
+            APP.USER_ID = '';
+    </script>
+
+<!--[if lt IE 9]>
+<script src="//oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js?v=$asset_v"></script>
+<script src="//oss.maxcdn.com/respond/1.4.2/respond.min.js?v=$asset_v"></script>
+<![endif]-->
+<script src="//www.pharmacy.gloriousit.xyz/js/vendor.js?v=42"></script>
+
+    <script src="//www.pharmacy.gloriousit.xyz/js/lang/en.js?v=42"></script>
+
+<script>
+    Dropzone.autoDiscover = false;
+    moment.tz.setDefault('');
+    $(document).ready(function(){
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        
+            });
+    
+    var financial_year = {
+        start: moment(''),
+        end: moment(''),
+    }
+    
+    var datepicker_date_format = "mm/dd/yyyy";
+    var moment_date_format = "MM/DD/YYYY";
+    var moment_time_format = "HH:mm";
+
+    var app_locale = "en";
+
+    var non_utf8_languages = [
+                "ar",
+                "hi",
+                "ps",
+            ];
+
+    var __default_datatable_page_entries = "25";
+
+    var __new_notification_count_interval = "60000";
+</script>
+
+    <script src="//www.pharmacy.gloriousit.xyz/js/lang/en.js?v=42"></script>
+
+<script src="//www.pharmacy.gloriousit.xyz/js/functions.js?v=42"></script>
+<script src="//www.pharmacy.gloriousit.xyz/js/common.js?v=42"></script>
+<script src="//www.pharmacy.gloriousit.xyz/js/app.js?v=42"></script>
+<script src="//www.pharmacy.gloriousit.xyz/js/help-tour.js?v=42"></script>
+<script src="//www.pharmacy.gloriousit.xyz/js/documents_and_note.js?v=42"></script>
+
+<!-- TODO -->
+
+
+<link rel="stylesheet" href="//www.pharmacy.gloriousit.xyz/css/aos.css">
+    <script>
+        $(document).ready(function() {
+            var owl = $('.owl-carousel');
+            owl.owlCarousel({
+                margin: 10,
+                loop: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 1
+                    },
+                    1000: {
+                        items: 1
+                    }
+                }
+            })
+
+            AOS.init({
+                easing: 'ease-in-out-sine',
+                once: true,
+                duration: 700,
+                offset: 200,
+                delay: 0
+            });
+        })
+    </script>
+
+
+<script type="text/javascript">
+    $(document).ready( function(){
+        var locale = "en";
+        var isRTL =  false; 
+        $('#calendar').fullCalendar('option', {
+            locale: locale,
+            isRTL: isRTL
+        });
+    });
+</script>
+    <!-- Scripts -->
+    <script src="//www.pharmacy.gloriousit.xyz/js/login.js?v=42"></script>
+    <script src="//www.pharmacy.gloriousit.xyz/css/owlcarousel/owl.carousel.js"></script>
+    <script src="//www.pharmacy.gloriousit.xyz/js/aos.js"></script>
+    
+<link rel="stylesheet" href="//www.pharmacy.gloriousit.xyz/css/aos.css">
+    <script>
+        $(document).ready(function() {
+            var owl = $('.owl-carousel');
+            owl.owlCarousel({
+                margin: 10,
+                loop: true,
+                autoplay: true,
+                autoplayTimeout: 5000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 1
+                    },
+                    1000: {
+                        items: 1
+                    }
+                }
+            })
+
+            AOS.init({
+                easing: 'ease-in-out-sine',
+                once: true,
+                duration: 700,
+                offset: 200,
+                delay: 0
+            });
+        })
+    </script>
+
+    <footer class="section bg-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="">
+                        <h6 class="footer-heading text-uppercase">আমাদের কম্পানি সম্পর্কে</h6>
+                        <ul class="list-unstyled footer-link mt-4">
+                            <li><a href="//www.gloriousit.com/">পেজেস</a></li>
+                            <li><a href="//www.gloriousit.com/team/">আমাদের টিম</a></li>
+                            <li><a href="#showcase">ফিচারস</a></li>
+                            <li><a href="#pricing">প্রাইসিং</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="">
+                        <h6 class="footer-heading text-uppercase">কুইক লিংকস</h6>
+                        <ul class="list-unstyled footer-link mt-4">
+                            <li><a href="//www.gloriousit.com/our-product/">আমাদের প্রোডাক্ট</a></li>
+                            <li><a href="//www.gloriousit.com/training/">ট্রেইনিং</a></li>
+                            <li><a href="//www.gloriousit.com/faq/">জিজ্ঞাসা</a></li>
+                            <li><a href="//www.gloriousit.com/blog/">ব্লগ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-2">
+                    <div class="">
+                        <h6 class="footer-heading text-uppercase"> সাহায্য</h6>
+                        <ul class="list-unstyled footer-link mt-4">
+                            <li><a href="//www.pharmacy.gloriousit.xyz/register">রেজিস্টার করুন </a></li>
+                            <li><a href="//www.pharmacy.gloriousit.xyz/login">লগইন করুন</a></li>
+                            <li><a href="//www.gloriousit.com/terms-condition/">শর্তাবলী</a></li>
+                            <li><a href="//www.gloriousit.com/privacy-policy-2/">প্রাইভেসি পলিসি</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="">
+                        <h6 class="footer-heading text-uppercase">যোগাযোগের ঠিকানা</h6>
+                        <p class="contact-info" style="margin-top: 16px"><i class="fas fa-map-marker-alt"></i> ৩৫/২, হাজী মহসিন রোড,খুলনা </p>
+
+                        <p class="contact-info"><i class="fas fa-envelope"></i> <a style="text-transform: lowercase; color:#3b3b3b" href="mailto:info.gloriousit@gmail.com  ">info@gloriousit.com </a> </p>
+
+                        <p class="contact-info"><i class="fas fa-phone-alt"></i> +8801724721000 , +8801972475777 </p>
+
+
+                        <div class="mt-5">
+                            <ul class="list-inline">
+                                <li class="list-inline-item"><a target="_blank" href="//www.facebook.com/gloriousit.net"><i class="fab facebook footer-social-icon fa-facebook-f"></i></i></a></li>
+                                <li class="list-inline-item"><a target="_blank" href="//twitter.com/glorious_it"><i class="fab twitter footer-social-icon fa-twitter"></i></i></a></li>
+                                <li class="list-inline-item"><a target="_blank" href="#"><i class="fab linkedin footer-social-icon fa-linkedin"></i></a></li>
+                                <li class="list-inline-item"><a target="_blank" href="#"><i class="fab youtube footer-social-icon fa-youtube"></i></a></li>
+                                <li class="list-inline-item"><a target="_blank" href="#"><i class="fab skype footer-social-icon fa-skype"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <hr style="border-top:1px solid #c4c4c4;">
+        <div class="text-center" style="margin-top: 10px">
+            <span class="footer-alt mb-0 f-14">2023 © Glorious IT, All Rights Reserved</span>
+        </div>
+    </footer>
+</body>
+
+</html>

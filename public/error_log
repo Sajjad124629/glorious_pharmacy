@@ -1,0 +1,101 @@
+[24-Dec-2026 11:43:23 Asia/Kolkata] PHP Warning:  Uncaught Error: Object of class UnwindExit could not be converted to string in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:26
+Stack trace:
+#0 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include()
+#1 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#2 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Database/DatabaseServiceProvider.php(41): Composer\Autoload\ClassLoader->loadClass()
+#3 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(687): Illuminate\Database\DatabaseServiceProvider->register()
+#4 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/ProviderRepository.php(75): Illuminate\Foundation\Application->register()
+#5 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(664): Illuminate\Foundation\ProviderRepository->load()
+#6 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterProviders.php(17): Illuminate\Foundation\Application->registerConfiguredProviders()
+#7 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(242): Illuminate\Foundation\Bootstrap\RegisterProviders->bootstrap()
+#8 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\Foundation\Application->bootstrapWith()
+#9 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(160): Illuminate\Foundation\Http\Kernel->bootstrap()
+#10 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(134): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#11 /home/gloriou7/gloriouspms.com/public/index.php(52): Illuminate\Foundation\Http\Kernel->handle()
+#12 {main}
+  thrown in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php on line 26
+[24-Dec-2026 11:43:23 Asia/Kolkata] PHP Fatal error:  During class fetch: Uncaught  in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php on line 26
+[25-Dec-2026 12:03:06 UTC] PHP Warning:  Uncaught Error: Object of class UnwindExit could not be converted to string in /home/gloriou7/gloriouspms.com/vendor/nesbot/carbon/src/Carbon/Traits/Macro.php:19
+Stack trace:
+#0 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include()
+#1 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#2 /home/gloriou7/gloriouspms.com/vendor/nesbot/carbon/src/Carbon/Traits/Date.php(527): Composer\Autoload\ClassLoader->loadClass()
+#3 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include('/home/gloriou7/...')
+#4 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#5 /home/gloriou7/gloriouspms.com/vendor/nesbot/carbon/src/Carbon/Carbon.php(510): Composer\Autoload\ClassLoader->loadClass()
+#6 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include('/home/gloriou7/...')
+#7 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#8 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Carbon.php(9): Composer\Autoload\ClassLoader->loadClass()
+#9 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include('/home/gloriou7/...')
+#10 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#11 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(129): Composer\Autoload\ClassLoader->loadClass()
+#12 /home/gloriou7/gloriouspms.com/public/index.php(52): Illuminate\Foundation\Http\Kernel->handle()
+#13 {main}
+  thrown in /home/gloriou7/gloriouspms.com/vendor/nesbot/carbon/src/Carbon/Traits/Macro.php on line 19
+[25-Dec-2026 12:03:06 UTC] PHP Fatal error:  During class fetch: Uncaught  in /home/gloriou7/gloriouspms.com/vendor/nesbot/carbon/src/Carbon/Traits/Macro.php on line 19
+[25-Dec-2026 23:42:10 Asia/Kolkata] PHP Warning:  Uncaught Error: Object of class UnwindExit could not be converted to string in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php:15
+Stack trace:
+#0 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include()
+#1 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#2 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/ViewServiceProvider.php(96): Composer\Autoload\ClassLoader->loadClass()
+#3 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(885): Illuminate\View\ViewServiceProvider->Illuminate\View\{closure}()
+#4 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(770): Illuminate\Container\Container->build()
+#5 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(856): Illuminate\Container\Container->resolve()
+#6 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(706): Illuminate\Foundation\Application->resolve()
+#7 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(841): Illuminate\Container\Container->make()
+#8 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(1431): Illuminate\Foundation\Application->make()
+#9 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(222): Illuminate\Container\Container->offsetGet()
+#10 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(193): Illuminate\Support\Facades\Facade::resolveFacadeInstance()
+#11 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(332): Illuminate\Support\Facades\Facade::getFacadeRoot()
+#12 /home/gloriou7/gloriouspms.com/app/Providers/AppServiceProvider.php(49): Illuminate\Support\Facades\Facade::__callStatic()
+#13 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->boot()
+#14 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Util.php(41): Illuminate\Container\BoundMethod::Illuminate\Container\{closure}()
+#15 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(93): Illuminate\Container\Util::unwrapIfClosure()
+#16 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\Container\BoundMethod::callBoundMethod()
+#17 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(661): Illuminate\Container\BoundMethod::call()
+#18 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(929): Illuminate\Container\Container->call()
+#19 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(910): Illuminate\Foundation\Application->bootProvider()
+#20 [internal function]: Illuminate\Foundation\Application->Illuminate\Foundation\{closure}()
+#21 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(909): array_walk()
+#22 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/BootProviders.php(17): Illuminate\Foundation\Application->boot()
+#23 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(242): Illuminate\Foundation\Bootstrap\BootProviders->bootstrap()
+#24 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\Foundation\Application->bootstrapWith()
+#25 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(160): Illuminate\Foundation\Http\Kernel->bootstrap()
+#26 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(134): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#27 /home/gloriou7/gloriouspms.com/public/index.php(52): Illuminate\Foundation\Http\Kernel->handle()
+#28 {main}
+  thrown in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php on line 15
+[25-Dec-2026 23:42:10 Asia/Kolkata] PHP Fatal error:  During class fetch: Uncaught  in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php on line 15
+[26-Dec-2026 10:23:44 Asia/Kolkata] PHP Warning:  Uncaught Error: Object of class UnwindExit could not be converted to string in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php:15
+Stack trace:
+#0 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(578): include()
+#1 /home/gloriou7/gloriouspms.com/vendor/composer/ClassLoader.php(432): Composer\Autoload\ClassLoader::Composer\Autoload\{closure}()
+#2 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/ViewServiceProvider.php(96): Composer\Autoload\ClassLoader->loadClass()
+#3 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(885): Illuminate\View\ViewServiceProvider->Illuminate\View\{closure}()
+#4 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(770): Illuminate\Container\Container->build()
+#5 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(856): Illuminate\Container\Container->resolve()
+#6 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(706): Illuminate\Foundation\Application->resolve()
+#7 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(841): Illuminate\Container\Container->make()
+#8 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(1431): Illuminate\Foundation\Application->make()
+#9 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(222): Illuminate\Container\Container->offsetGet()
+#10 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(193): Illuminate\Support\Facades\Facade::resolveFacadeInstance()
+#11 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(332): Illuminate\Support\Facades\Facade::getFacadeRoot()
+#12 /home/gloriou7/gloriouspms.com/app/Providers/AppServiceProvider.php(49): Illuminate\Support\Facades\Facade::__callStatic()
+#13 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): App\Providers\AppServiceProvider->boot()
+#14 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Util.php(41): Illuminate\Container\BoundMethod::Illuminate\Container\{closure}()
+#15 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(93): Illuminate\Container\Util::unwrapIfClosure()
+#16 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\Container\BoundMethod::callBoundMethod()
+#17 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Container/Container.php(661): Illuminate\Container\BoundMethod::call()
+#18 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(929): Illuminate\Container\Container->call()
+#19 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(910): Illuminate\Foundation\Application->bootProvider()
+#20 [internal function]: Illuminate\Foundation\Application->Illuminate\Foundation\{closure}()
+#21 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(909): array_walk()
+#22 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/BootProviders.php(17): Illuminate\Foundation\Application->boot()
+#23 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(242): Illuminate\Foundation\Bootstrap\BootProviders->bootstrap()
+#24 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\Foundation\Application->bootstrapWith()
+#25 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(160): Illuminate\Foundation\Http\Kernel->bootstrap()
+#26 /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(134): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#27 /home/gloriou7/gloriouspms.com/public/index.php(52): Illuminate\Foundation\Http\Kernel->handle()
+#28 {main}
+  thrown in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php on line 15
+[26-Dec-2026 10:23:44 Asia/Kolkata] PHP Fatal error:  During class fetch: Uncaught  in /home/gloriou7/gloriouspms.com/vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php on line 15

@@ -1,0 +1,20 @@
+NAME,BRAND,UNIT,CATEGORY,SUB-CATEGORY,SKU (Leave blank to auto generate sku),BARCODE TYPE,MANAGE STOCK (1=yes 0=No),ALERT QUANTITY,EXPIRES IN,EXPIRY PERIOD UNIT (months/days),APPLICABLE TAX,Selling Price Tax Type (inclusive or exclusive),PRODUCT TYPE (single or variable),VARIATION NAME (Keep blank if product type is single),VARIATION VALUES (| seperated values & blank if product type if single),VARIATION SKUs (| seperated values & blank if product type if single),PURCHASE PRICE (Including tax),PURCHASE PRICE (Excluding tax),PROFIT MARGIN,SELLING PRICE,OPENING STOCK,LOCATION,EXPIRY DATE,ENABLE IMEI OR SERIAL NUMBER(1=yes 0=No),WEIGHT,RACK,ROW,POSITION,IMAGE,PRODUCT DESCRIPTION,CUSTOM FIELD 1,CUSTOM FIELD 2,CUSTOM FIELD 3,CUSTOM FIELD 4,NOT FOR SELLING(1=yes 0=No),PRODUCT LOCATIONS
+Bilxen 20mg,Everest Pharmaceuticals,Pieces,Tablet,,,,1,,,,,inclusive,single,,,,,12.86,,15,30,ARMP,,,,,,,,,,,,,,ARMP
+Cinkara Syrup 450ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,173.08,,250,13,ARMP,,,,,,,,,,,,,,ARMP
+Carmina Syrup 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,52.5,,70,12,ARMP,,,,,,,,,,,,,,ARMP
+Alkuli Syrup 450ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,138.75,,185,3,ARMP,,,,,,,,,,,,,,ARMP
+Alkuli Syrup 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,56.25,,75,12,ARMP,,,,,,,,,,,,,,ARMP
+Safi Syrup 450ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,172.5,,230,3,ARMP,,,,,,,,,,,,,,ARMP
+Safi Capsule,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Capsule,,,,1,,,,,inclusive,single,,,,,6,,8,60,ARMP,,,,,,,,,,,,,,ARMP
+Icturn Syrup 450ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,150,,200,3,ARMP,,,,,,,,,,,,,,ARMP
+Alvasin Syrup 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,56.25,,75,10,ARMP,,,,,,,,,,,,,,ARMP
+Naunehal Syrup 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,63.75,,85,12,ARMP,,,,,,,,,,,,,,ARMP
+Masturin Syrup 450ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,150,,200,2,ARMP,,,,,,,,,,,,,,ARMP
+Jernide Syrup 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,75,,100,6,ARMP,,,,,,,,,,,,,,ARMP
+Saduri Syrup 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Syrup,,,,1,,,,,inclusive,single,,,,,56.25,,75,6,ARMP,,,,,,,,,,,,,,ARMP
+Sualin Tablet,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Tablet,,,,1,,,,,inclusive,single,,,,,2.625,,3.5,300,ARMP,,,,,,,,,,,,,,ARMP
+Ginton Capsule,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Capsule,,,,1,,,,,inclusive,single,,,,,12,,16,30,ARMP,,,,,,,,,,,,,,ARMP
+Hamdard Chyabanprash 250gm,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Semi Solid,,,,1,,,,,inclusive,single,,,,,225,,300,1,ARMP,,,,,,,,,,,,,,ARMP
+Majoon Mugalliz 100gm,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Semi Solid,,,,1,,,,,inclusive,single,,,,,262.5,,350,1,ARMP,,,,,,,,,,,,,,ARMP
+Hamdard Balm 20gm,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Balm,,,,1,,,,,inclusive,single,,,,,97.5,,130,3,ARMP,,,,,,,,,,,,,,ARMP
+Hamdard Honey 100ml,Hamdard Laboratories (Waqf) Bangladesh,Pieces,Honey,,,,1,,,,,inclusive,single,,,,,97.5,,130,2,ARMP,,,,,,,,,,,,,,ARMP

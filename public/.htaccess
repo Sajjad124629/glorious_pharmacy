@@ -1,0 +1,17 @@
+Options -MultiViews -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Only Laravel's index.php may run as PHP
+    RewriteCond %{REQUEST_URI} !/index\.php$ [NC]
+    RewriteRule \.(php\d?|phtml|phar|suspected)$ - [F,NC,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Send Requests To Front Controller
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
